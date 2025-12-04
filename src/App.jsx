@@ -11,6 +11,10 @@ import Lab3 from './pages/Lab3'
 import Lab4 from './pages/Lab4'
 import Lab5 from './pages/Lab5'
 import Lab6 from './pages/Lab6'
+import Lab7 from './pages/Lab7'
+
+import Home from './pages/Home'
+import About from './pages/About'
 
 function AppContent() {
   const { isDark } = useTheme()
@@ -21,6 +25,7 @@ function AppContent() {
       <Header user={user} onLogout={logout}/>
       <div className="content-area">
         <Routes>
+          <Route path="/" element={<Lab2 />} />
           <Route path="/lab2" element={<Lab2 />} />
           <Route path="/lab3" element={<Lab3 />} />
           <Route path="/lab4" element={<Lab4 />} />
@@ -32,10 +37,13 @@ function AppContent() {
             />
           } />
           <Route path="/lab6" element={<Lab6 />} />
-          <Route path="/" element={<Lab2 />} />
+          <Route path="/lab7" element={<Lab7 />} />
+
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
         </Routes>
       </div>
-      <Footer />
+      <Footer user={user} onLogout={logout} />
     </div>
   )
 }
