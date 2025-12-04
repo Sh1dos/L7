@@ -10,10 +10,11 @@ import Lab2 from './pages/Lab2'
 import Lab3 from './pages/Lab3'
 import Lab4 from './pages/Lab4'
 import Lab5 from './pages/Lab5'
+import Lab6 from './pages/Lab6'
 
 function AppContent() {
   const { isDark } = useTheme()
-  const { isLoggedIn, user, login, logout } = useLoginState() // ← ДОБАВЬ isLoggedIn и login
+  const { isLoggedIn, user, login, logout } = useLoginState() 
 
   return (
     <div className={`app ${isDark ? 'dark' : 'light'}`}>
@@ -25,11 +26,12 @@ function AppContent() {
           <Route path="/lab4" element={<Lab4 />} />
           <Route path="/lab5" element={
             <Lab5 
-              isLoggedIn={isLoggedIn}  // ← ПЕРЕДАЙ ПРОПСЫ
+              isLoggedIn={isLoggedIn}  
               user={user} 
               onLogin={login} 
             />
           } />
+          <Route path="/lab6" element={<Lab6 />} />
           <Route path="/" element={<Lab2 />} />
         </Routes>
       </div>

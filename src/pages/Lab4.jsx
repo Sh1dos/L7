@@ -36,7 +36,7 @@ const Lab4 = () => {
           border: '2px solid #000000ff',
           margin: '2rem 0'
         }}>
-          <div style={{ textAlign: 'center', color: textColor }}>  {/* ← ДИНАМИЧЕСКИЙ ЦВЕТ */}
+          <div style={{ textAlign: 'center', color: textColor }}>  
             <h3>Реализованные технологии</h3>
             <p>Context API • React Router • Redux • Hooks</p>
           </div>
@@ -52,7 +52,7 @@ const Lab4 = () => {
           border: '2px solid #000000ff',
           margin: '1rem 0'
         }}>
-          <div style={{ textAlign: 'center', color: textColor }}>  {/* ← ДИНАМИЧЕСКИЙ ЦВЕТ */}
+          <div style={{ textAlign: 'center', color: textColor }}>  
             <h4>Основные функции:</h4>
             <p>Смена темы • Навигация • Глобальное состояние • Счетчик</p>
           </div>

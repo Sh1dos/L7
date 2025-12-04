@@ -35,6 +35,14 @@ const Header = ({ user, onLogout }) => {
         >
           Лаб 5
         </Link>
+
+
+        <Link 
+          to="/lab6" 
+          className={location.pathname === '/lab6' ? 'nav-btn active' : 'nav-btn'}
+        >
+          Лаб 6
+        </Link>
       </nav>
       
       <div className="header-right">

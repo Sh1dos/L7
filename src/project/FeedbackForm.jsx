@@ -2,13 +2,15 @@ import React from 'react';
 import { useForm } from 'react-hook-form';
 import { useCallback } from 'react';
 import './FeedbackForm.css';
+import { api } from '../API/API'; 
 
 const FeedbackForm = ({ onAddFeedback, currentUser }) => {  
   const { 
     register, 
     handleSubmit, 
     formState: { errors },
-    setValue
+    setValue,
+    reset
   } = useForm();
 
   React.useEffect(() => {
@@ -17,15 +19,22 @@ const FeedbackForm = ({ onAddFeedback, currentUser }) => {
     }
   }, [currentUser, setValue]);
 
-  const onSubmit = useCallback((data) => {
-    const feedbackWithMeta = {
-      ...data,
-      id: Date.now(),
-      date: new Date().toLocaleDateString()
-    };
-    
-    onAddFeedback(feedbackWithMeta);
-  }, [onAddFeedback]);
+  const onSubmit = useCallback(async (data) => {
+    try {
+      const token = localStorage.getItem('token');
+      const feedbackWithMeta = {
+        ...data,
+        rating: 5,
+        date: new Date().toLocaleDateString()
+      };
+      
+      const result = await api.createFeedback(feedbackWithMeta, token); 
+      onAddFeedback(result); 
+    } catch (error) {
+      console.error('Ошибка отправки отзыва:', error);
+      alert('Не удалось отправить отзыв');
+    }
+  }, [onAddFeedback, reset]);
 
   return (
     <div className="feedback-form">

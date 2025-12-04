@@ -2,6 +2,7 @@ import React from 'react';
 import { useForm } from 'react-hook-form';
 import { useCallback } from 'react';
 import './AuthForm.css';
+import { api } from '../API/API';
 
 const AuthForm = ({ onToggleForm, isLogin = true, onLoginSuccess }) => {
   const { 
@@ -11,58 +12,45 @@ const AuthForm = ({ onToggleForm, isLogin = true, onLoginSuccess }) => {
     setError 
   } = useForm();
 
-  const onSubmit = useCallback((data) => {
-  if (isLogin) {
-    const savedUser = localStorage.getItem('user');
-    
-    if (savedUser) {
-      const user = JSON.parse(savedUser);
-      if (user.email === data.email && user.password === data.password) {
-        onLoginSuccess(user); 
-        return;
-      }
-    }
+  const onSubmit = useCallback(async (data) => {
+    try {
+      let result;
       
+      if (isLogin) {
+        result = await api.login(data);
+      } else {
+        result = await api.register(data);
+      }
+      
+      if (result.token) {
+        localStorage.setItem('token', result.token);
+        onLoginSuccess(result.user);
+      }
+    } catch (error) {
       setError('password', { 
         type: 'manual', 
-        message: 'Неверный email или пароль' 
+        message: 'Ошибка авторизации' 
       });
-      
-    } else {
-      const userData = {
-        email: data.email,
-        password: data.password,
-        username: data.username,
-        registeredAt: new Date().toISOString()
-      };
-      
-      onLoginSuccess(userData);
-  }
-}, [isLogin, setError, onLoginSuccess]);
+    }
+  }, [isLogin, setError, onLoginSuccess]);
 
   return (
     <div className="auth-form">
       <h2>{isLogin ? 'Авторизация' : 'Регистрация'}</h2>
       
       <form onSubmit={handleSubmit(onSubmit)}>
-        {/* Email поле */}
         <div className="form-group">
           <label htmlFor="email">Email</label>
           <input
             id="email"
             type="email"
             {...register('email', {
-              required: 'Email обязателен',
-              pattern: {
-                value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                message: 'Некорректный email'
-              }
+              required: 'Email обязателен'
             })}
           />
           {errors.email && <span className="error">{errors.email.message}</span>}
         </div>
 
-        {/* Пароль поле */}
         <div className="form-group">
           <label htmlFor="password">Пароль</label>
           <input
@@ -71,15 +59,14 @@ const AuthForm = ({ onToggleForm, isLogin = true, onLoginSuccess }) => {
             {...register('password', {
               required: 'Пароль обязателен',
               minLength: {
-                value: 6,
-                message: 'Пароль должен быть минимум 6 символов'
+                value: 4,
+                message: 'Пароль должен быть минимум 4 символа'
               }
             })}
           />
           {errors.password && <span className="error">{errors.password.message}</span>}
         </div>
 
-        {/* Дополнительные поля для регистрации */}
         {!isLogin && (
           <div className="form-group">
             <label htmlFor="username">Имя пользователя</label>
@@ -87,11 +74,7 @@ const AuthForm = ({ onToggleForm, isLogin = true, onLoginSuccess }) => {
               id="username"
               type="text"
               {...register('username', {
-                required: 'Имя пользователя обязательно',
-                minLength: {
-                  value: 3,
-                  message: 'Имя должно быть минимум 3 символа'
-                }
+                required: 'Имя пользователя обязательно'
               })}
             />
             {errors.username && <span className="error">{errors.username.message}</span>}
